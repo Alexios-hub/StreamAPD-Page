@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#4b50ca" />
+  <meta name="description" content="StreamAPD: Self-Improving Offline Video LLMs for Online Interaction via Agentic Policy Distillation." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="StreamAPD · Agentic Policy Distillation for Streaming Video" />
+  <meta property="og:description" content="Self-Improving Offline Video LLMs for Online Interaction via Agentic Policy Distillation." />
+  <meta property="og:url" content="https://alexios-hub.github.io/StreamAPD-Page/" />
+  <meta property="og:image" content="https://alexios-hub.github.io/StreamAPD-Page/assets/video/poster.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>StreamAPD · Agentic Policy Distillation for Streaming Video</title>
+  <link rel="icon" type="image/png" href="assets/logos/streamapd_logo.png" />
+  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-model" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+  </svg>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="StreamAPD home">
+        <img class="brand-logo" src="assets/logos/streamapd_logo.png" alt="" />
+        <span>StreamAPD</span>
+      </a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span>
+      </button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#motivation">Motivation</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+        <a class="nav-paper" href="" title="Paper coming soon" target="_blank" rel="noopener">
+          Read paper<svg class="icon"><use href="#i-paper"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero container" id="top" aria-labelledby="paper-title">
+      <h1 id="paper-title">
+        <span class="project-name">
+          <img class="hero-logo" src="assets/logos/streamapd_logo.png" alt="" />StreamAPD
+        </span>
+        <span class="paper-title">Self-Improving Offline Video LLMs for Online Interaction via Agentic Policy Distillation</span>
+      </h1>
+
+      <div class="authors" aria-label="Authors">
+        <a href="https://scholar.google.com/citations?user=GcgqbCUAAAAJ" target="_blank" rel="noopener">Hongbo Liu<sup>1</sup></a>
+        <a href="https://scholar.google.com/citations?user=WRGF9B8AAAAJ" target="_blank" rel="noopener">Peixian Chen<sup>2</sup></a>
+        <a href="https://scholar.google.com/citations?user=Bd6y_UsAAAAJ" target="_blank" rel="noopener">Kai Zou<sup>3</sup></a>
+        <a href="https://scholar.google.com/citations?user=0dkD_dcAAAAJ" target="_blank" rel="noopener">Dian Zheng<sup>4</sup></a>
+        <a href="https://scholar.google.com/citations?user=upIfQ-8AAAAJ" target="_blank" rel="noopener">Xiaozhe Li<sup>1</sup></a>
+        <a href="https://scholar.google.com/citations?user=Ch_d6DwAAAAJ" target="_blank" rel="noopener">Zican Hu<sup>5</sup></a>
+        <a href="https://scholar.google.com/citations?user=rQbW67AAAAAJ" target="_blank" rel="noopener">Peiyuan Zhang<sup>6</sup></a>
+        <a href="https://scholar.google.com/citations?user=C941xtsAAAAJ" target="_blank" rel="noopener">Mengdan Zhang<sup>2</sup></a>
+        <a href="https://scholar.google.com/citations?user=N_0VdSwAAAAJ" target="_blank" rel="noopener">Sihan Liu<sup>2</sup></a>
+        <a href="https://scholar.google.com/citations?user=3to3lqMAAAAJ" target="_blank" rel="noopener">Wei Liu<sup>2</sup></a>
+        <a href="" target="_blank" rel="noopener">Weibo Gu<sup>2</sup></a>
+        <a href="https://scholar.google.com/citations?user=UQK70JoAAAAJ" target="_blank" rel="noopener" aria-label="Shengjie Zhao, corresponding author">Shengjie Zhao<sup>1,<svg class="mail-icon" aria-hidden="true"><use href="#i-mail"/></svg></sup></a>
+      </div>
+
+      <div class="affiliations">
+        <div class="affiliation-row">
+          <span><sup>1</sup>Tongji University</span>
+          <span><sup>2</sup>Tencent Youtu Lab</span>
+          <span><sup>3</sup>Tencent TEG</span>
+        </div>
+        <div class="affiliation-row">
+          <span><sup>4</sup>The Chinese University of Hong Kong</span>
+          <span><sup>5</sup>Nanjing University</span>
+          <span><sup>6</sup>Shanghai Jiao Tong University</span>
+        </div>
+      </div>
+
+      <div class="institution-logos" aria-label="Participating institutions">
+        <img src="assets/logos/tongji.png" alt="Tongji University" />
+        <img src="assets/logos/youtu.png" alt="Tencent Youtu Lab" />
+        <img src="assets/logos/cuhk.png" alt="The Chinese University of Hong Kong" />
+        <img src="assets/logos/nju.png" alt="Nanjing University" />
+        <img src="assets/logos/sjtu.png" alt="Shanghai Jiao Tong University" />
+      </div>
+
+      <div class="resource-links">
+        <a class="button primary" href="" title="Paper coming soon" target="_blank" rel="noopener">
+          <svg class="icon"><use href="#i-paper"/></svg>Paper
+        </a>
+        <a class="button secondary" href="https://github.com/Alexios-hub/StreamAPD" target="_blank" rel="noopener">
+          <svg class="icon"><use href="#i-code"/></svg>Code
+        </a>
+        <a class="button secondary" href="https://huggingface.co/collections/Alexislhb/streamapd-6b10000c3fd2eff571290328" target="_blank" rel="noopener">
+          <svg class="icon"><use href="#i-model"/></svg>Model
+        </a>
+      </div>
+    </section>
+
+    <!-- Video -->
+    <section id="demo" class="demo-section container" aria-label="Project video">
+      <div class="video-shell">
+        <video id="demo-player" controls playsinline preload="none" poster="assets/video/poster.jpg" aria-label="StreamAPD project demonstration">
+          <source src="assets/video/StreamAPD_Demo_Video.mp4" type="video/mp4" />
+          Your browser does not support embedded video.
+        </video>
+        <button class="video-play" id="video-play" type="button" aria-label="Play video">
+          <svg class="icon"><use href="#i-play"/></svg>
+        </button>
+      </div>
+      <div id="video-chapters" class="video-chapters" role="group" aria-label="Jump to a video chapter"></div>
+    </section>
+
+    <!-- Overview + Headline Stats -->
+    <section class="overview-section section container" id="overview" aria-labelledby="overview-title">
+      <div class="section-intro">
+        <p class="eyebrow">OVERVIEW</p>
+        <h2 id="overview-title">From offline video<br />to online interaction.</h2>
+      </div>
+
+      <div class="overview-copy">
+        <p class="lead">A streaming assistant must know <em>what to look at</em> and <em>when to speak</em>.</p>
+        <p>
+          StreamAgent selects relevant frames and decides when to respond, without training. StreamAPD teaches the same base model to do both directly. The result is a single model that follows a live video, answers questions, and waits for requested events.
+        </p>
+        <details class="abstract">
+          <summary>Read the abstract</summary>
+          <div>
+            <p>
+              Video understanding has become a standard capability for mainstream Multimodal Large Language Models (MLLMs), improving rapidly with their iterative advancements. However, their performance in streaming video interaction has noticeably stagnated. We attribute this discrepancy to two major gaps. First, the temporal scope required by a streaming query frequently misaligns with the global context assumed in offline settings; we define this as <strong>Intent Mismatch</strong>. Second, offline-trained models inherently lack the ability to remain silent when appropriate; we define this as <strong>Proactive Mismatch</strong>.
+            </p>
+            <p>
+              To bridge both gaps, we first introduce <strong>StreamAgent</strong>, a training-free agentic framework that guides offline MLLMs to focus on current frames before retrieving earlier evidence on demand, and to actively control when to respond. While StreamAgent brings broad gains without training, its multi-step pipeline requires extra computation and remains susceptible to errors in intermediate frame selection and response filtering. To address this, we propose <strong>StreamAPD</strong>, a single-stage, self-supervised agentic policy distillation paradigm. By using StreamAgent built on the same base model as a teacher, StreamAPD internalizes this multi-step behavior directly into the model weights for end-to-end inference.
+            </p>
+            <p>
+              Experiments across nine streaming benchmarks and three MLLM backbones show that StreamAPD matches or surpasses StreamAgent and existing online MLLMs while preserving the models&rsquo; offline video understanding capabilities, achieving broad and substantial gains across streaming perception, memory, and proactive interaction (e.g., up to <strong>+13.13</strong> points in Overall score and <strong>+28.40</strong> points on StreamingBench Proactive).
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="headline-stats">
+        <div>
+          <span class="stat-number">+13.13<span>pts</span></span>
+          <h3>Overall improvement</h3>
+          <p>Across nine streaming benchmarks</p>
+        </div>
+        <div>
+          <span class="stat-number">+28.40<span>pts</span></span>
+          <h3>Proactive interaction</h3>
+          <p>On StreamingBench Proactive</p>
+        </div>
+        <div>
+          <span class="stat-number">2.25<span>&times;</span></span>
+          <h3>Faster inference</h3>
+          <p>Over StreamAgent</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Motivation -->
+    <section class="motivation-section section-tint" id="motivation" aria-labelledby="motivation-title">
+      <div class="container section motivation-grid">
+        <div class="motivation-copy">
+          <p class="eyebrow">MOTIVATION</p>
+          <h2 id="motivation-title">Two gaps in<br />streaming interaction.</h2>
+          <div class="gap-explanation">
+            <span class="gap-line"></span>
+            <div>
+              <h3>Intent mismatch</h3>
+              <p>Offline models treat the observed video as a whole and get misled by earlier events when asked about the present.</p>
+            </div>
+          </div>
+          <div class="gap-explanation">
+            <span class="gap-line purple"></span>
+            <div>
+              <h3>Proactive mismatch</h3>
+              <p>Offline models answer every prompt immediately, even when a request requires waiting for a future event.</p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="figure-panel">
+          <button class="figure-expand" type="button" data-figure="assets/figures/fig2_mismatches.png" data-caption="Figure 2. Intent mismatch (top) and proactive mismatch (bottom) in streaming video interaction." aria-label="Enlarge motivation figure">
+            <svg class="icon"><use href="#i-expand"/></svg>
+          </button>
+          <img class="zoomable" src="assets/figures/fig2_mismatches.png" data-caption="Figure 2. Intent mismatch (top) and proactive mismatch (bottom) in streaming video interaction." alt="Two mismatches between offline video understanding and streaming interaction" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- Method -->
+    <section class="method-section section container" id="method" aria-labelledby="method-title">
+      <div class="section-heading-simple">
+        <p class="eyebrow">METHOD</p>
+        <h2 id="method-title">StreamAgent &rarr; StreamAPD</h2>
+      </div>
+
+      <figure class="method-figure">
+        <button class="figure-expand" type="button" data-figure="assets/figures/fig3_architecture.png" data-caption="Figure 3. Overview of StreamAgent and StreamAPD." aria-label="Enlarge Figure 3">
+          <svg class="icon"><use href="#i-expand"/></svg>
+        </button>
+        <img class="zoomable" src="assets/figures/fig3_architecture.png" data-caption="Figure 3. Overview of StreamAgent and StreamAPD." alt="Overview of StreamAgent and StreamAPD" loading="lazy" />
+        <figcaption class="method-caption">
+          <strong>Top:</strong> StreamAgent uses an Intent Router to send each query to either Proactive Monitoring (deciding whether to stay silent, retain frames, or respond) or Immediate Answering (checking the current clip first and retrieving history frames on demand). <strong>Bottom:</strong> StreamAPD distills StreamAgent into the base model with a cross-entropy loss on the decision token and a response distillation loss on the answer tokens.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Results -->
+    <section class="results-section section-tint" id="results" aria-labelledby="results-title">
+      <div class="container section">
+        <div class="section-heading-simple">
+          <h2 id="results-title">Results</h2>
+        </div>
+
+        <div class="results-panel">
+          <div class="chart-toolbar">
+            <h3 id="chart-title">Overall performance</h3>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="swatch" style="background:var(--indigo);"></span>Qwen3-VL-8B + StreamAPD</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--violet);"></span>Qwen3.5-9B + StreamAPD</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--coral);"></span>Qwen3.5-4B + StreamAPD</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--bar-neutral);"></span>Online Baselines</span>
+            </div>
+          </div>
+
+          <div id="bench-pills" class="bench-pills"></div>
+
+          <div id="interactive-chart-view" class="chart-scroll">
+            <div id="bars-stage" class="bars-stage"></div>
+            <div id="bars-labels" class="bars-labels"></div>
+          </div>
+        </div>
+
+        <div class="table-panel">
+          <div class="table-wrap">
+            <table class="booktabs">
+                <thead>
+                  <tr>
+                    <th rowspan="2">Method</th>
+                    <th colspan="4" class="group-th">Perception &amp; Memory</th>
+                    <th colspan="6" class="group-th">Proactive Response</th>
+                    <th rowspan="2">Overall</th>
+                  </tr>
+                  <tr>
+                    <th>OVO</th>
+                    <th>SB-Real</th>
+                    <th>OVBench</th>
+                    <th>ODVBench</th>
+                    <th>SB-Pro</th>
+                    <th>PhoStream</th>
+                    <th>OmniMMI</th>
+                    <th>ViSpeak</th>
+                    <th>SPOT</th>
+                    <th>IPIBench</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="group-row"><td colspan="12">Streaming Video LLMs</td></tr>
+                  <tr><td>ThinkStream-3B</td><td>51.15</td><td>75.88</td><td>34.74</td><td>49.43</td><td>19.60</td><td>15.67</td><td>4.63</td><td>0.08</td><td>1.93</td><td>1.39</td><td>25.60</td></tr>
+                  <tr><td>AURA-8B</td><td><u>65.85</u></td><td>83.60</td><td>53.84</td><td>60.52</td><td>56.00</td><td><strong>57.04</strong></td><td>21.97</td><td>0.87</td><td>7.36</td><td>3.39</td><td>42.70</td></tr>
+                  <tr><td>VideoChat3-4B</td><td>58.67</td><td>81.48</td><td>59.45</td><td><strong>70.34</strong></td><td>24.40</td><td>13.30</td><td>14.67</td><td>1.27</td><td>6.13</td><td>12.78</td><td>36.67</td></tr>
+                  <tr><td>JoyAI-8B</td><td>60.08</td><td>78.44</td><td>59.42</td><td><u>64.76</u></td><td>28.00</td><td>33.12</td><td>17.77</td><td>1.34</td><td>9.05</td><td>14.51</td><td>39.20</td></tr>
+                  <tr><td>StreamOPD-4B</td><td>61.25</td><td>84.24</td><td>47.85</td><td>53.12</td><td>37.60</td><td>32.08</td><td>12.53</td><td>1.84</td><td>3.47</td><td>7.94</td><td>37.69</td></tr>
+                  <tr><td>StreamForest-7B</td><td>51.89</td><td>75.72</td><td><strong>62.96</strong></td><td>60.05</td><td>20.80</td><td>23.04</td><td>12.03</td><td>1.73</td><td>0.82</td><td>1.60</td><td>34.34</td></tr>
+
+                  <tr class="group-row"><td colspan="12">Offline Video LLMs</td></tr>
+                  <tr><td>Qwen2.5-VL-3B</td><td>54.84</td><td>79.12</td><td>44.84</td><td>50.68</td><td>20.80</td><td>27.62</td><td>10.67</td><td>2.16</td><td>2.64</td><td>1.14</td><td>33.56</td></tr>
+                  <tr><td>Qwen2.5-VL-7B</td><td>57.15</td><td>83.60</td><td>46.25</td><td>56.62</td><td>36.40</td><td>29.49</td><td>12.40</td><td>2.43</td><td>3.96</td><td>10.50</td><td>38.49</td></tr>
+                  <tr><td>Qwen3-VL-4B</td><td>61.38</td><td>83.32</td><td>49.84</td><td>58.21</td><td>41.20</td><td>38.92</td><td>21.57</td><td><strong>2.72</strong></td><td>5.93</td><td>24.53</td><td>43.92</td></tr>
+                  <tr><td>InternVL3.5-8B</td><td>56.06</td><td>79.68</td><td>46.71</td><td>51.59</td><td>34.40</td><td>19.73</td><td>16.50</td><td>2.56</td><td>5.51</td><td>0.70</td><td>36.20</td></tr>
+                  <tr><td>MiniCPM-V-4.5-8B</td><td>59.63</td><td>80.80</td><td>47.63</td><td>53.40</td><td>32.00</td><td>28.81</td><td>13.10</td><td>2.48</td><td>6.41</td><td>5.94</td><td>37.74</td></tr>
+
+                  <tr class="group-row"><td colspan="12">StreamAgent and StreamAPD (Ours)</td></tr>
+                  <tr class="ours-base"><td>Qwen3-VL-8B</td><td>61.53</td><td>83.36</td><td>53.83</td><td>58.22</td><td>40.80</td><td>36.07</td><td>22.77</td><td>2.14</td><td>3.48</td><td>20.77</td><td>42.36</td></tr>
+                  <tr><td>&nbsp;&nbsp;+ StreamAgent</td><td>63.34 <span class="delta">(+1.82)</span></td><td>85.20 <span class="delta">(+1.84)</span></td><td>55.91 <span class="delta">(+2.08)</span></td><td>63.91 <span class="delta">(+5.69)</span></td><td><u>58.00</u> <span class="delta">(+17.20)</span></td><td>51.51 <span class="delta">(+15.45)</span></td><td>23.57 <span class="delta">(+0.80)</span></td><td><u>2.62</u> <span class="delta">(+0.49)</span></td><td>16.46 <span class="delta">(+12.98)</span></td><td>21.46 <span class="delta">(+0.68)</span></td><td><u>49.18</u> <span class="delta">(+6.83)</span></td></tr>
+                  <tr class="ours-apd"><td>&nbsp;&nbsp;+ StreamAPD</td><td>64.07 <span class="delta">(+2.54)</span></td><td>85.04 <span class="delta">(+1.68)</span></td><td>57.57 <span class="delta">(+3.74)</span></td><td>63.45 <span class="delta">(+5.23)</span></td><td>55.20 <span class="delta">(+14.40)</span></td><td><u>54.27</u> <span class="delta">(+18.21)</span></td><td>23.80 <span class="delta">(+1.03)</span></td><td>2.44 <span class="delta">(+0.30)</span></td><td><u>18.00</u> <span class="delta">(+14.52)</span></td><td>29.65 <span class="delta">(+8.87)</span></td><td><strong>49.99</strong> <span class="delta">(+7.63)</span></td></tr>
+
+                  <tr class="ours-base"><td>Qwen3.5-9B</td><td>61.24</td><td>84.76</td><td>46.70</td><td>56.52</td><td>27.20</td><td>36.77</td><td>14.80</td><td>0.82</td><td>3.76</td><td>8.89</td><td>35.70</td></tr>
+                  <tr><td>&nbsp;&nbsp;+ StreamAgent</td><td>64.13 <span class="delta">(+2.90)</span></td><td>86.60 <span class="delta">(+1.84)</span></td><td>56.58 <span class="delta">(+9.88)</span></td><td>62.79 <span class="delta">(+6.27)</span></td><td>52.40 <span class="delta">(+25.20)</span></td><td>47.58 <span class="delta">(+10.81)</span></td><td><strong>27.80</strong> <span class="delta">(+13.00)</span></td><td>2.31 <span class="delta">(+1.49)</span></td><td><strong>18.96</strong> <span class="delta">(+15.21)</span></td><td>17.81 <span class="delta">(+8.92)</span></td><td>48.08 <span class="delta">(+12.38)</span></td></tr>
+                  <tr class="ours-apd"><td>&nbsp;&nbsp;+ StreamAPD</td><td><strong>66.33</strong> <span class="delta">(+5.10)</span></td><td><strong>88.36</strong> <span class="delta">(+3.60)</span></td><td><u>60.17</u> <span class="delta">(+13.47)</span></td><td>63.63 <span class="delta">(+7.10)</span></td><td>55.60 <span class="delta">(+28.40)</span></td><td>42.00 <span class="delta">(+5.23)</span></td><td><u>25.93</u> <span class="delta">(+11.13)</span></td><td>2.00 <span class="delta">(+1.18)</span></td><td>15.24 <span class="delta">(+11.49)</span></td><td><strong>31.09</strong> <span class="delta">(+22.20)</span></td><td>48.84 <span class="delta">(+13.13)</span></td></tr>
+
+                  <tr class="ours-base"><td>Qwen3.5-4B</td><td>59.17</td><td>81.80</td><td>43.46</td><td>54.35</td><td>33.60</td><td>32.28</td><td>15.57</td><td>2.12</td><td>4.53</td><td>14.39</td><td>38.15</td></tr>
+                  <tr><td>&nbsp;&nbsp;+ StreamAgent</td><td>60.54 <span class="delta">(+1.37)</span></td><td>83.36 <span class="delta">(+1.56)</span></td><td>48.74 <span class="delta">(+5.28)</span></td><td>55.07 <span class="delta">(+0.72)</span></td><td>43.60 <span class="delta">(+10.00)</span></td><td>47.75 <span class="delta">(+15.47)</span></td><td>22.77 <span class="delta">(+7.20)</span></td><td>1.66 <span class="delta neg">(-0.46)</span></td><td>14.48 <span class="delta">(+9.95)</span></td><td>19.21 <span class="delta">(+4.82)</span></td><td>42.87 <span class="delta">(+4.72)</span></td></tr>
+                  <tr class="ours-apd"><td>&nbsp;&nbsp;+ StreamAPD</td><td>63.41 <span class="delta">(+4.25)</span></td><td>86.64 <span class="delta">(+4.84)</span></td><td>56.11 <span class="delta">(+12.65)</span></td><td>63.78 <span class="delta">(+9.44)</span></td><td>43.20 <span class="delta">(+9.60)</span></td><td>48.91 <span class="delta">(+16.63)</span></td><td>19.77 <span class="delta">(+4.20)</span></td><td>2.13 <span class="delta">(+0.02)</span></td><td>11.12 <span class="delta">(+6.59)</span></td><td>29.60 <span class="delta">(+15.21)</span></td><td>46.52 <span class="delta">(+8.37)</span></td></tr>
+                  <tr class="ours-apd"><td>&nbsp;&nbsp;+ StreamAPD (T=9B)</td><td>61.95 <span class="delta">(+2.79)</span></td><td><u>86.76</u> <span class="delta">(+4.96)</span></td><td>56.60 <span class="delta">(+13.14)</span></td><td>61.85 <span class="delta">(+7.50)</span></td><td><strong>60.80</strong> <span class="delta">(+27.20)</span></td><td>44.64 <span class="delta">(+12.37)</span></td><td>20.90 <span class="delta">(+5.33)</span></td><td>2.02 <span class="delta neg">(-0.10)</span></td><td>17.11 <span class="delta">(+12.58)</span></td><td><u>30.96</u> <span class="delta">(+16.57)</span></td><td>48.20 <span class="delta">(+10.05)</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+        </div>
+
+        <!-- Key Analysis & Efficiency Cards -->
+        <div class="analysis-grid">
+          <div class="analysis-card">
+            <button class="figure-expand" type="button" data-figure="assets/figures/fig4_uncertainty.png" data-caption="Figure 4. Accuracy gain across backbone uncertainty thresholds and prediction preservation." aria-label="Enlarge Figure 4">
+              <svg class="icon"><use href="#i-expand"/></svg>
+            </button>
+            <img class="zoomable" src="assets/figures/fig4_uncertainty.png" data-caption="Figure 4. Accuracy gain across backbone uncertainty thresholds and prediction preservation." alt="Accuracy gain and prediction preservation" loading="lazy" />
+            <div class="analysis-caption">
+              <strong>Surpassing the Teacher.</strong> Both methods correct uncertain backbone errors caused by Intent Mismatch, while StreamAPD preserves up to <strong>+8.8%</strong> more initially correct answers (Qwen3.5-4B) by keeping the full visual window instead of hard-filtering frames.
+            </div>
+          </div>
+
+          <div class="analysis-card">
+            <button class="figure-expand" type="button" data-figure="assets/figures/fig5_scaling.png" data-caption="Figure 5. Scaling analysis across window lengths (4–512 frames) and frame rates (1 and 2 FPS)." aria-label="Enlarge Figure 5">
+              <svg class="icon"><use href="#i-expand"/></svg>
+            </button>
+            <img class="zoomable" src="assets/figures/fig5_scaling.png" data-caption="Figure 5. Scaling analysis across window lengths (4–512 frames) and frame rates (1 and 2 FPS)." alt="Scaling across window lengths and frame rates" loading="lazy" />
+            <div class="analysis-caption">
+              <strong>Robustness to Long Visual Windows.</strong> Expanding from 4 to 512 frames causes baselines to drop by 7.8–12.2 points on OVO Real-Time due to earlier-frame interference. Processing the exact same unpruned frames, StreamAPD surpasses the baseline by <strong>+13.34</strong> points at 512 frames (2 FPS).
+            </div>
+          </div>
+
+          <div class="analysis-card">
+            <h3>Inference Efficiency</h3>
+            <p class="analysis-sub">
+              End-to-end inference with a consistent input format enables prefix KV-cache reuse across streaming steps.
+            </p>
+            <table class="compact-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Calls / Step</th>
+                  <th>Silent (ms)</th>
+                  <th>Response (ms)</th>
+                  <th>Overall (ms)</th>
+                  <th>Speedup</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>StreamAgent</td>
+                  <td>1.95</td>
+                  <td>355.2</td>
+                  <td>452.9</td>
+                  <td>376.6</td>
+                  <td>1.00&times;</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td>StreamAPD</td>
+                  <td>1.00</td>
+                  <td>166.7</td>
+                  <td>169.9</td>
+                  <td>167.4</td>
+                  <td>2.25&times;</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="analysis-card">
+            <h3>Preservation of Offline Video Understanding</h3>
+            <p class="analysis-sub">
+              Evaluated on four standard offline benchmarks; parentheses show changes relative to the original backbone.
+            </p>
+            <table class="compact-table">
+              <thead>
+                <tr>
+                  <th>Backbone</th>
+                  <th>Video-MME</th>
+                  <th>LVBench</th>
+                  <th>MLVU</th>
+                  <th>Video-MMMU</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Qwen3-VL-8B</td>
+                  <td>70.52 (-0.93)</td>
+                  <td>57.26 (-0.71)</td>
+                  <td>75.99 (-0.44)</td>
+                  <td>62.56 (+0.89)</td>
+                </tr>
+                <tr>
+                  <td>Qwen3.5-9B</td>
+                  <td>73.41 (-0.41)</td>
+                  <td>59.78 (-0.26)</td>
+                  <td>78.89 (+0.07)</td>
+                  <td>54.78 (+1.89)</td>
+                </tr>
+                <tr>
+                  <td>Qwen3.5-4B</td>
+                  <td>69.33 (-1.00)</td>
+                  <td>45.38 (-0.90)</td>
+                  <td>72.55 (+0.55)</td>
+                  <td>54.22 (-0.67)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citation -->
+    <section class="citation-section section container" id="citation" aria-labelledby="citation-title">
+      <div class="section-heading-simple">
+        <h2 id="citation-title">Citation</h2>
+      </div>
+
+      <div class="citation-box">
+        <div class="citation-toolbar">
+          <h3>BibTeX</h3>
+          <button id="copy-citation" type="button">
+            <svg class="icon"><use href="#i-copy"/></svg><span>Copy</span>
+          </button>
+        </div>
+<pre id="bibtex-code"><code>@article{liu2026streamapd,
+  title   = {StreamAPD: Self-Improving Offline Video LLMs for Online Interaction via Agentic Policy Distillation},
+  author  = {Hongbo Liu and Peixian Chen and Kai Zou and Dian Zheng and Xiaozhe Li and Zican Hu
+             and Peiyuan Zhang and Mengdan Zhang and Sihan Liu and Wei Liu and Weibo Gu and Shengjie Zhao},
+  year    = {2026}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="assets/logos/streamapd_logo.png" alt="" />
+        <span>StreamAPD</span>
+      </a>
+      <p>From offline video understanding to online streaming interaction.</p>
+      <a href="" title="Paper coming soon" target="_blank" rel="noopener">Paper</a>
+    </div>
+  </footer>
+
+  <dialog id="figure-dialog" aria-labelledby="figure-dialog-caption">
+    <div class="dialog-toolbar">
+      <p id="figure-dialog-caption"></p>
+      <button id="close-figure" type="button" aria-label="Close enlarged figure">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="dialog-image-wrap">
+      <img id="dialog-image" alt="" />
+    </div>
+  </dialog>
+</body>
+</html>
