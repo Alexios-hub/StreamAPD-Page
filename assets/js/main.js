@@ -26,30 +26,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Video Player Overlay + Chapter Sync
+  // 2. Video Chapter Sync
   const video = document.getElementById("demo-player");
-  const playOverlay = document.getElementById("video-play");
   const chapterWrap = document.getElementById("video-chapters");
-
-  if (video && playOverlay) {
-    video.controls = false;
-    const startPlayback = () => {
-      video.controls = true;
-      video.play().catch(() => {});
-    };
-    const syncPlayBtn = () => {
-      const playing = !video.paused && !video.ended;
-      playOverlay.hidden = playing;
-      if (playing) video.controls = true;
-    };
-    playOverlay.addEventListener("click", startPlayback);
-    video.addEventListener("click", () => {
-      if (!video.controls) startPlayback();
-    });
-    video.addEventListener("play", syncPlayBtn);
-    video.addEventListener("pause", syncPlayBtn);
-    video.addEventListener("ended", syncPlayBtn);
-  }
 
   if (video && chapterWrap && data.chapters) {
     const chBtns = data.chapters.map((ch, idx) => {
